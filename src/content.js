@@ -9,6 +9,9 @@ export const profile = {
   name: "Shamit Patel",
   handle: "shamit",
   title: "Python / Django developer · Artist · B.Tech CSE student",
+  // Short role line shown on the intro page, the dossier and the quick view.
+  role: "Python & Django developer",
+  status: "Open to internships",
   location: "Ahmedabad, India",
   tagline: "I build practical web apps by day and sketch characters by night.",
   bio: [
@@ -113,17 +116,16 @@ export const resume = {
 };
 
 export const projects = [
-  {
-    title: "Green Eco Traders",
-    year: "Live",
-    tags: ["React", "Frontend", "Client website"],
-    description:
-      "Responsive landing page for an Australian solar STC (Small-scale Technology Certificate) trading business. Its contact form opens a pre-filled email or WhatsApp message, so no backend is needed. Subtle animations.",
-    links: [{ label: "Live", href: "https://greenecotraders.com.au" }],
-    color: "#2e9e5b",
-  },
+  // Ranked for hiring: real users first, then live links, then technical depth.
+  // Removed: Snap-n-Build (no details yet) and A Blocker (thin, "vibecoded" reads badly).
   {
     title: "Workflow & Inventory App",
+    stack: ["Python", "SQLite"],
+    hook: "Replaces a company team's repetitive cross-checking with one web app.",
+    // "How I built it": 1–2 bullets (architecture choice, hardest bug or security decision).
+    built: ["First module (inventory management on SQLite) delivered and demoed to the team.", "Private under NDA, so there is no public link or code."],
+    kind: "client",
+    featured: true,
     year: "2026",
     tags: ["Python", "SQLite", "AI-assisted"],
     description:
@@ -133,50 +135,28 @@ export const projects = [
     onResume: false,
   },
   {
-    title: "Talk2Anyone",
-    year: "Diploma",
-    tags: ["AI", "Computer vision", "Web app"],
+    title: "Green Eco Traders",
+    stack: ["React"],
+    hook: "A live marketing site for an Australian solar-certificate trading business.",
+    // "How I built it": 1–2 bullets (architecture choice, hardest bug or security decision).
+    built: ["Its contact form builds a pre-filled email or WhatsApp message, so the client has no backend to host or pay for."],
+    kind: "client",
+    featured: true,
+    year: "Live",
+    tags: ["React", "Frontend", "Client website"],
     description:
-      "An AI-powered American Sign Language translator that turns signs into text so deaf and hearing people can talk more easily. My diploma final-year project.",
-    links: [
-      { label: "GitHub", href: "https://github.com/shamit-arch/talk2anyone" },
-    ],
-    color: "#3a6ea5",
-  },
-  {
-    title: "Snap-n-Build",
-    year: "2026",
-    tags: ["Web app", "Startup", "Pitch"],
-    description:
-      "My current college project, being prepared for a pitch to investors. More soon.",
-    links: [],
-    color: "#f2b233",
-  },
-  {
-    title: "DevCompass",
-    year: "",
-    tags: ["Gemini API", "Frontend"],
-    description:
-      "Tell it what you want to build and it recommends the languages and frameworks to use, powered by Google Gemini.",
-    links: [
-      { label: "GitHub", href: "https://github.com/shamit-arch/devcompass" },
-    ],
-    color: "#8a5cd6",
-  },
-  {
-    title: "A Blocker",
-    year: "",
-    tags: ["Browser extension", "AI"],
-    description:
-      "A vibecoded browser extension that spots and hides AI Generated Content that ordinary filter lists miss.",
-    links: [
-      { label: "GitHub", href: "https://github.com/shamit-arch/AI-adblock" },
-    ],
-    color: "#d0343a",
-    onResume: false,
+      "Responsive landing page for an Australian solar STC (Small-scale Technology Certificate) trading business. Its contact form opens a pre-filled email or WhatsApp message, so no backend is needed. Subtle animations.",
+    links: [{ label: "Live", href: "https://greenecotraders.com.au" }],
+    color: "#2e9e5b",
   },
   {
     title: "Practical Formatter",
+    stack: [], // TODO: add the main tech (shown top-right in the quick view)
+    hook: "Turns college practicals and assignments into submission-ready documents in seconds.",
+    // "How I built it": 1–2 bullets (architecture choice, hardest bug or security decision).
+    built: [],
+    kind: "tool",
+    featured: true,
     year: "",
     tags: ["Web app", "Productivity"],
     description:
@@ -193,6 +173,12 @@ export const projects = [
   },
   {
     title: "Pixel Desk",
+    stack: ["Three.js", "Vite"],
+    hook: "This portfolio: my real desk rebuilt as an interactive pixel-art 3D scene.",
+    // "How I built it": 1–2 bullets (architecture choice, hardest bug or security decision).
+    built: ["Three.js scene drawn through a custom pixelation shader pass, built with Vite.", "Deployed on Cloudflare Workers."],
+    kind: "tool",
+    featured: true,
     year: "2026",
     tags: ["Three.js", "GLSL", "Vite"],
     description:
@@ -201,6 +187,40 @@ export const projects = [
       { label: "Github", href: "https://github.com/shamit-arch/portfolio" },
     ],
     color: "#e0302f",
+  },
+  {
+    title: "Talk2Anyone",
+    stack: ["React", "TensorFlow.js"],
+    hook: "Translates American Sign Language into text so deaf and hearing people can talk.",
+    // "How I built it": 1–2 bullets (architecture choice, hardest bug or security decision).
+    built: ["React frontend with a fine-tuned ResNet50V2 model running in the browser through TensorFlow.js."],
+    kind: "ai",
+    featured: true,
+    year: "Diploma",
+    tags: ["AI", "Computer vision", "Web app"],
+    description:
+      "An AI-powered American Sign Language translator that turns signs into text so deaf and hearing people can talk more easily. My diploma final-year project.",
+    links: [
+      { label: "GitHub", href: "https://github.com/shamit-arch/talk2anyone" },
+    ],
+    color: "#3a6ea5",
+  },
+  {
+    title: "DevCompass",
+    stack: ["Gemini API"],
+    hook: "Describe what you want to build; it recommends the languages and frameworks.",
+    // "How I built it": 1–2 bullets (architecture choice, hardest bug or security decision).
+    built: ["Uses the Google Gemini API to generate the recommendations."],
+    kind: "ai",
+    featured: true,
+    year: "",
+    tags: ["Gemini API", "Frontend"],
+    description:
+      "Tell it what you want to build and it recommends the languages and frameworks to use, powered by Google Gemini.",
+    links: [
+      { label: "GitHub", href: "https://github.com/shamit-arch/devcompass" },
+    ],
+    color: "#8a5cd6",
   },
 ];
 

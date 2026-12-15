@@ -117,7 +117,7 @@ export function buildDesk(scene) {
   const lampMat = toon({ color: '#f4f4f0', emissive: new THREE.Color('#fff2cc'), emissiveIntensity: 0.6 });
   const lamp = box(0.5, 0.035, 0.07, lampMat, 0, 1.975, -0.2);
   lamp.castShadow = false;
-  scene.add(register(lamp, 'lamp', 'Lamp (toggle lights)'));
+  scene.add(register(lamp, 'lamp', '[ Lights ]'));
 
   // ── triptych painting ────────────────────────────────────
   const panels = [];
@@ -134,7 +134,7 @@ export function buildDesk(scene) {
     panels.push(mat);
   }
   paintingGroup.position.set(0, 1.52, WALL_Z);
-  scene.add(register(paintingGroup, 'painting', 'Paintings'));
+  scene.add(register(paintingGroup, 'painting', '[ Paintings ]'));
   const painting = { group: paintingGroup, panels, width: 3 * PANEL_W + 2 * GAP, height: PANEL_H };
 
   // ── wall socket + charger + cables ───────────────────────
@@ -160,7 +160,7 @@ export function buildDesk(scene) {
   monitor.add(monScreen);
   monitor.scale.setScalar(1.3); // ~15.6" portable monitor, ends just left of the socket
   monitor.position.set(-0.105, 1.115, WALL_Z + 0.009);
-  scene.add(register(monitor, 'monitor', 'Monitor — terminal'));
+  scene.add(register(monitor, 'monitor', '[ Projects ]'));
   // USB-C cable from the monitor's left edge down behind the laptop
   scene.add(tube([[-0.33, 1.0, -0.344], [-0.35, 0.95, -0.335], [-0.3, 0.85, -0.33], [-0.21, 0.772, -0.3], [-0.14, 0.758, -0.2], [-0.12, 0.764, -0.1]], 0.004, cableMat));
 
@@ -227,7 +227,7 @@ export function buildDesk(scene) {
   laptop.position.set(0, DESK_Y, 0.07);
   laptop.rotation.y = 0.02;
   laptop.scale.setScalar(LAPTOP_SCALE);
-  scene.add(register(laptop, 'laptop', 'Laptop — power it on'));
+  scene.add(register(laptop, 'laptop', '[ Interactive ThinkPad ]'));
 
   // ── headphones (over-ear, cups swivelled flat, band arching up) ──
   const phones = new THREE.Group();
@@ -287,7 +287,7 @@ export function buildDesk(scene) {
   phones.rotation.set(-0.55, 0.4, 0);
   phones.position.set(-0.5, DESK_Y + 0.004, 0.1);
   phones.userData.baseY = phones.position.y;
-  scene.add(register(phones, 'headphones', 'Headphones — play music'));
+  scene.add(register(phones, 'headphones', '[ Music ]'));
 
   // ── notebook + pen ───────────────────────────────────────
   const notebook = new THREE.Group();
@@ -302,7 +302,7 @@ export function buildDesk(scene) {
   notebook.add(pen);
   notebook.position.set(0.47, DESK_Y, 0.13);
   notebook.rotation.y = 0.18;
-  scene.add(register(notebook, 'notebook', 'Notebook — /now'));
+  scene.add(register(notebook, 'notebook', '[ Resume & stack ]'));
   const cap = cyl(0.007, 0.007, 0.04, 8, toon({ color: '#c8c9cc' }), 0.36, DESK_Y + 0.007, -0.07);
   cap.rotation.set(Math.PI / 2, 0, 1.3);
   scene.add(cap);
@@ -326,7 +326,7 @@ export function buildDesk(scene) {
   // hangs flat on the inner side wall of the left pillar, crown facing into the nook (as in the photos)
   hatPivot.position.set(-0.8, 1.44, 0.12);
   hatPivot.rotation.set(0, Math.PI / 2, 0);
-  scene.add(register(hatPivot, 'hat', 'Straw hat — anime log'));
+  scene.add(register(hatPivot, 'hat', '[ Anime log ]'));
   scene.add(box(0.03, 0.01, 0.01, toon({ color: '#888' }), -0.795, 1.5, 0.12)); // nail, hidden behind the crown
 
   return {

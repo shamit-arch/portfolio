@@ -6,7 +6,8 @@ import { paintingCanvas, blankCanvas } from './scene/paintings.js';
 import { PixelPass } from './fx/pixelPass.js';
 import { createMonitorScreen } from './scene/monitor.js';
 import { createOS } from './ui/os.js';
-import { createGallery, createAnimeLog, createNotebook, createPlain } from './ui/panels.js';
+import { createGallery, createAnimeLog } from './ui/panels.js';
+import { createProjects, createDossier, createPlain, renderContactRow } from './ui/recruiter.js';
 import { sfx, music, setMuted, isMuted } from './audio.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -138,6 +139,7 @@ function tween(dur, update, done, kind = 'inOut') {
 const rig = { pos: new THREE.Vector3(0, 1.7, 3.4), target: new THREE.Vector3(0, 1.2, 0) };
 let currentView = homeView;
 let flying = false;
+let pendingJump = null; // a HUD shortcut clicked mid-flight runs when the camera lands
 
 function fitDistance(halfW, halfH) {
   const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
@@ -205,22 +207,39 @@ function flyTo(viewFn, dur = 1.1) {
   return tween(reduceMotion ? 0.01 : dur, (e) => {
     rig.pos.lerpVectors(p0, v.pos, e);
     rig.target.lerpVectors(t0, v.target, e);
-  }, () => (flying = false));
+  }, () => {
+    flying = false;
+    if (pendingJump) {
+      const t = pendingJump;
+      pendingJump = null;
+      jumpTo(t);
+    }
+  });
 }
 
 // ── UI ───────────────────────────────────────────────────────
 const ui = {
   back: $('#back'), hint: $('#hint'), tooltip: $('#tooltip'), toast: $('#toast'),
-  gallery: $('#gallery-ui'), anime: $('#anime-ui'), notebook: $('#notebook-ui'), os: $('#os'),
+  gallery: $('#gallery-ui'), anime: $('#anime-ui'), notebook: $('#notebook-ui'), projects: $('#projects-ui'), os: $('#os'),
 };
 $('#hud-name').textContent = content.profile.name;
-$('#hud-title').textContent = content.profile.title;
+$('#hud-title').textContent = [content.profile.role, 'Artist'].filter(Boolean).join(' · ');
 document.title = `${content.profile.name} — Portfolio`;
 
 const gallery = createGallery(ui.gallery, slides, { onSlide: showSlide, onSelect: () => refreshPanels() });
 createAnimeLog(ui.anime, content.anime);
-createNotebook(ui.notebook, content.now);
+createDossier(ui.notebook, content);
+const projectsUI = createProjects(ui.projects, content);
 createPlain($('#plain'), content);
+{
+  // role and status each stay on one line; they only wrap between each other
+  const role = document.createElement('span');
+  role.textContent = content.profile.role;
+  const status = document.createElement('mark');
+  status.textContent = content.profile.status;
+  $('#intro-role').replaceChildren(...[role, content.profile.status && status].filter(Boolean));
+}
+$('#intro-contact').outerHTML = renderContactRow(content, 'intro-contact');
 
 const os = createOS(ui.os, {
   content,
@@ -272,6 +291,7 @@ async function goHome() {
   sfx('close');
   if (was === 'painting') hidePanel(ui.gallery);
   if (was === 'notebook') hidePanel(ui.notebook);
+  if (was === 'monitor') projectsUI.close();
   if (was === 'hat') {
     hidePanel(ui.anime);
     returnHat();
@@ -383,17 +403,56 @@ function returnHat() {
 async function enterNotebook() {
   setMode('notebook');
   sfx('page');
-  await flyTo(notebookView);
-  if (mode === 'notebook') showPanel(ui.notebook);
+  showPanel(ui.notebook); // no waiting for the camera: the resume is the point
+  await flyTo(notebookView, 0.9);
 }
 
-// wall monitor: a hacker-style terminal + code rain; clicking only zooms in
+// wall monitor: a hacker-style terminal + code rain; clicking it opens the project gallery straight away
 const monitorScreen = createMonitorScreen({ ctx: desk.monitor.ctx, texture: desk.monitor.texture });
 async function enterMonitor() {
   setMode('monitor');
   sfx('open');
-  await flyTo(monitorView);
+  await flyTo(monitorView, 0.85);
+  if (mode !== 'monitor') return;
+  updateProjectsRect();
+  sfx('click');
+  projectsUI.open(); // the monitor "powers on" with the gallery once the camera arrives
 }
+/** Keep the gallery glued to the monitor's glass; on small screens it fills the viewport instead. */
+const _m = new THREE.Vector3();
+function updateProjectsRect() {
+  const scr = desk.monitor.screen;
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const [x, y] of [[-0.168, -0.0945], [0.168, -0.0945], [0.168, 0.0945], [-0.168, 0.0945]]) {
+    _m.set(x, y, 0);
+    scr.localToWorld(_m).project(camera);
+    const sx = (_m.x * 0.5 + 0.5) * innerWidth;
+    const sy = (-_m.y * 0.5 + 0.5) * innerHeight;
+    minX = Math.min(minX, sx); maxX = Math.max(maxX, sx);
+    minY = Math.min(minY, sy); maxY = Math.max(maxY, sy);
+  }
+  const el = ui.projects;
+  const small = maxX - minX < 720 || maxY - minY < 400;
+  el.classList.toggle('pj-full', small);
+  if (small) return el.removeAttribute('style');
+  Object.assign(el.style, { left: `${minX}px`, top: `${minY}px`, width: `${maxX - minX}px`, height: `${maxY - minY}px` });
+}
+
+/** HUD shortcuts: jump to projects / resume from anywhere on the desk, without hunting for the object. */
+function jumpTo(target) {
+  if (mode === 'intro' || mode === 'laptop' || mode === target) return;
+  if (flying) return void (pendingJump = target);
+  if (mode === 'painting') hidePanel(ui.gallery);
+  if (mode === 'notebook') hidePanel(ui.notebook);
+  if (mode === 'monitor') projectsUI.close();
+  if (mode === 'hat') {
+    hidePanel(ui.anime);
+    returnHat();
+  }
+  return target === 'monitor' ? enterMonitor() : enterNotebook();
+}
+$('#btn-projects').addEventListener('click', () => jumpTo('monitor'));
+$('#btn-resume').addEventListener('click', () => jumpTo('notebook'));
 
 let night = false;
 function toggleNight() {
@@ -534,7 +593,13 @@ $('#btn-music').addEventListener('click', (e) => {
   e.currentTarget.classList.toggle('on', music.toggle());
 });
 $('#btn-plain').addEventListener('click', () => ($('#plain').hidden = false));
-$('#plain').addEventListener('click', (e) => e.target.closest('.plain-close') && ($('#plain').hidden = true));
+$('#plain').addEventListener('click', (e) => {
+  const close = e.target.closest('.plain-close');
+  if (!close) return;
+  $('#plain').hidden = true;
+  // "Step into my desk" at the bottom of the quick view also leaves the intro
+  if (close.classList.contains('plain-close-inline') && mode === 'intro') enterDesk();
+});
 
 // ── resize ───────────────────────────────────────────────────
 const PIXEL_LEVELS = [
@@ -639,6 +704,7 @@ function frame() {
   monitorScreen.draw(t);
   pixel.render(scene, camera);
   if (mode === 'laptop' && !ui.os.hidden) updateOsRect();
+  if (mode === 'monitor' && !ui.projects.hidden) updateProjectsRect();
   requestAnimationFrame(frame);
 }
 
@@ -655,13 +721,15 @@ Promise.all([...art.map((p) => p.ready), drawingDone]).then(() => {
   intro.classList.add('ready');
   enterBtn.disabled = false;
 });
-enterBtn.addEventListener('click', async () => {
+async function enterDesk() {
+  if (!document.body.contains(intro)) return;
   sfx('page');
   finishDrawing();
   intro.classList.add('gone');
   setTimeout(() => intro.remove(), 1000);
   setMode('home');
   await flyTo(homeView, 1.8);
-});
+}
+enterBtn.addEventListener('click', enterDesk);
 $('#intro-plain').addEventListener('click', () => ($('#plain').hidden = false));
 requestAnimationFrame(frame);

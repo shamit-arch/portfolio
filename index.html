@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Interactive pixel-art 3D portfolio: projects, paintings and anime, all on one desk." />
+    <meta name="description" content="Shamit Patel, Python &amp; Django developer open to internships. Projects, resume and an interactive pixel-art desk." />
     <title>Shamit Patel — Portfolio</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><rect width='16' height='16' fill='%230d1220'/><rect x='3' y='5' width='10' height='6' fill='%23efe48c'/><rect x='5' y='7' width='6' height='2' fill='%230d1220'/></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
   </head>
   <body data-mode="intro">
     <canvas id="gl" aria-label="Interactive 3D pixel-art desk"></canvas>
@@ -19,6 +19,8 @@
         <div id="hud-title"></div>
       </div>
       <div class="hud-btns">
+        <button id="btn-projects" class="hud-pill" title="Projects">PROJECTS</button>
+        <button id="btn-resume" class="hud-pill" title="Experience, stack &amp; resume">RESUME</button>
         <button id="btn-px" title="Pixel size">PX</button>
         <button id="btn-music" title="Lo-fi music">♪</button>
         <button id="btn-sound" title="Sound effects">🔊</button>
@@ -26,7 +28,7 @@
       </div>
     </header>
 
-    <div id="hint">✦ click the painting, the laptop or the straw hat ✦<small>(the lamp, notebook &amp; headphones work too)</small></div>
+    <div id="hint"><span class="hint-star">✦</span> click the monitor for projects, the notebook for my resume <span class="hint-star">✦</span><small>or explore the desk: laptop, painting, straw hat, lamp…</small></div>
     <div id="tooltip"></div>
     <button id="back" hidden>◀ BACK <kbd>ESC</kbd></button>
     <div id="toast" role="status"></div>
@@ -34,6 +36,7 @@
     <div id="gallery-ui" class="panel" hidden></div>
     <div id="anime-ui" class="panel" hidden></div>
     <div id="notebook-ui" class="panel" hidden></div>
+    <div id="projects-ui" hidden></div>
     <div id="os" hidden></div>
 
     <div id="intro">
@@ -45,14 +48,16 @@
               <path pathLength="1" d="M4 13 C 60 6, 140 4, 200 9 S 280 14, 296 6" />
             </svg>
           </h1>
+          <p id="intro-role" class="intro-role"></p>
           <p class="intro-lines">
             <span>I build web apps with Python &amp; Django,</span>
             <span>draw in pencil and ink,</span>
             <span>and collect crazy ideas in between.</span>
           </p>
+          <div id="intro-contact"></div>
           <div class="intro-actions">
             <button id="intro-enter" disabled>Step into my desk <span aria-hidden="true">→</span></button>
-            <button id="intro-plain" class="intro-link">or read the quick version</button>
+            <button id="intro-plain" class="intro-secondary">Quick recruiter view <span aria-hidden="true">→</span></button>
           </div>
           <p class="intro-note">psst, everything on the desk is clickable.</p>
         </div>
