@@ -14,7 +14,7 @@ Ready-to-paste text for your profiles. It matches what's on the portfolio and re
 ### About (~1,400 characters)
 Hi, I'm Shamit 👋
 
-I'm a B.Tech Computer Science student at GLS University, Ahmedabad. I joined through lateral entry after a Diploma in Computer Engineering at VPMP Polytechnic, where my teachers recognised me as the best in my class for really understanding code instead of memorising it.
+I'm a B.Tech Computer Science student at GLS University, Ahmedabad. I joined through lateral entry after a Diploma in Computer Engineering at VPMP Polytechnic, where my teachers recognised me for really understanding code instead of memorising it.
 
 I build practical, full-stack web apps with Python, Django and SQL. I treat AI tools like Claude and Gemini as power tools: they help me go from idea to working software fast, while I stay responsible for the design, the testing and the deployment.
 
@@ -24,7 +24,7 @@ What I'm working on:
 • Talk2Anyone, an AI American Sign Language translator (my diploma final-year project).
 • Smaller builds: DevCompass (Gemini-powered tech-stack recommender), an AI ad blocker extension, and a practical/assignment formatter.
 
-How I work: I do my best work in deep-focus mode, I'm honest about what's done and what isn't, and I like helping teammates get unstuck. I'm also an idea machine, a DIY fixer at home, and an artist. I sketch in pencil and ink and paint in acrylic (@shamit19.11 on Instagram).
+How I work: I'm at my sharpest in deep-focus mode, I'm honest about what's done and what isn't, and I like helping teammates get unstuck. I'm also an idea machine, a DIY fixer at home, and an artist. I sketch in pencil and ink and paint in acrylic (@shamit19.11 on Instagram).
 
 I'm looking for software development internships, hackathon teams and interesting collaborations. Let's talk!
 
@@ -42,7 +42,7 @@ Skills: Python · SQLite · Web development · AI-assisted development
 Lateral entry. Activities: Snap-n-Build (investor pitch), two capstone projects.
 
 **VPMP Polytechnic, Gandhinagar**: Diploma, Computer Engineering · <YYYY> – <YYYY>
-Recognised by faculty as best in class. Final-year project: Talk2Anyone, an AI ASL translator.
+Recognised by faculty for strong coding fundamentals. Final-year project: Talk2Anyone, an AI ASL translator.
 
 ### Featured / Projects section
 - **Talk2Anyone**: AI-powered American Sign Language translator that turns signs into text, built to make conversations between deaf and hearing people easier. (Diploma final-year project) Live: https://talk2anyone.patelshamit1911.workers.dev/ · Code: https://github.com/shamit-arch/talk2anyone

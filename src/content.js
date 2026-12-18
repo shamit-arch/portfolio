@@ -16,8 +16,8 @@ export const profile = {
   tagline: "I build practical web apps by day and sketch characters by night.",
   bio: [
     "Hey, I'm Shamit, a B.Tech CSE student at GLS University (Ahmedabad) who came in through lateral entry after a Diploma in Computer Engineering. I build full-stack web apps with Python, Django and SQL, and I use AI tools like Claude and Gemini as power tools: they help me ship fast, while I own the design, the testing and the deployment.",
-    "Right now I'm extending the workflow app I built as my internship project during my diploma. It cuts out a team's repetitive verification work, its first module (an inventory manager) has already been demoed, and I've kept building it since the internship ended. My diploma teachers called me the best in my class for actually understanding code instead of memorising it.",
-    "Off the keyboard I sketch in pencil and ink, paint (that Bat-signal above the desk is mine), fix broken things around the house and collect crazy ideas. I do my best work in deep-focus mode, and I'm always honest and happy to help a teammate.",
+    "Right now I'm extending the workflow app I built as my internship project during my diploma. It cuts out a team's repetitive verification work, its first module (an inventory manager) has already been demoed, and I've kept building it since the internship ended. My diploma teachers noted that I understand code instead of memorising it.",
+    "Off the keyboard I sketch in pencil and ink, paint (that Bat-signal above the desk is mine), fix broken things around the house and collect crazy ideas. I'm at my sharpest in deep-focus mode, and I'm always honest and happy to help a teammate.",
   ],
   resumeUrl: "./resume.html",
   // Real PDF with selectable text (regenerate with: npm run resume:pdf)
@@ -61,7 +61,7 @@ export const education = [
     school: "VPMP Polytechnic, Gandhinagar",
     years: "2023 – 2026",
     notes:
-      "Called best in class by faculty for focus and real understanding of code. Final-year project: Talk2Anyone, an AI ASL translator.",
+      "Recognised by faculty for strong coding fundamentals. Final-year project: Talk2Anyone, an AI ASL translator.",
   },
 ];
 
