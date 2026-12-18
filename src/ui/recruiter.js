@@ -32,7 +32,7 @@ export function renderContactRow(c, cls = 'contact-row') {
 
 function linkButtons(p) {
   const links = p.links || [];
-  if (!links.length) return `<span class="pc-private">${p.kind === 'client' ? 'Private client work' : 'Link coming soon'}</span>`;
+  if (!links.length) return `<span class="pc-private">${p.kind === 'internship' ? 'Code not public' : 'Link coming soon'}</span>`;
   return links
     .map((l) => {
       const live = /live|demo/i.test(l.label);
@@ -57,7 +57,7 @@ export function projectCard(p) {
 
 const FILTERS = [
   { id: 'all', label: 'All', test: () => true },
-  { id: 'client', label: 'Client work', test: (p) => p.kind === 'client' },
+  { id: 'real', label: 'Real-world', test: (p) => p.kind === 'client' || p.kind === 'internship' },
   { id: 'ai', label: 'AI', test: (p) => p.kind === 'ai' },
 ];
 
@@ -152,7 +152,7 @@ export function createDossier(el, c) {
     </div>`;
 }
 
-const KIND = { client: 'Client work', ai: 'AI project', tool: 'Web app' };
+const KIND = { client: 'Client work', internship: 'Internship', ai: 'AI project', tool: 'Web app' };
 
 /** Quick-view card: what it is and where to see it. No tech jargon (that lives on the monitor). */
 function plainCard(p) {
@@ -167,7 +167,7 @@ function plainCard(p) {
       </div>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.hook || p.description)}</p>
-      <div class="qc-links">${links || '<span>Private, under NDA</span>'}</div>
+      <div class="qc-links">${links || '<span>Code not public</span>'}</div>
     </article>`;
 }
 

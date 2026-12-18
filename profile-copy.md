@@ -19,7 +19,7 @@ I'm a B.Tech Computer Science student at GLS University, Ahmedabad. I joined thr
 I build practical, full-stack web apps with Python, Django and SQL. I treat AI tools like Claude and Gemini as power tools: they help me go from idea to working software fast, while I stay responsible for the design, the testing and the deployment.
 
 What I'm working on:
-• A workflow web app for a company team that removes repetitive cross-checking work. Its first module, an inventory management system, is built and has been demoed.
+• A workflow web app that removes a team's repetitive cross-checking work. I built it as my internship project during my diploma and have kept developing it since; its first module, an inventory management system, is built and has been demoed.
 • Snap-n-Build, a college project I'm preparing to pitch to investors.
 • Talk2Anyone, an AI American Sign Language translator (my diploma final-year project).
 • Smaller builds: DevCompass (Gemini-powered tech-stack recommender), an AI ad blocker extension, and a practical/assignment formatter.
@@ -29,9 +29,10 @@ How I work: I do my best work in deep-focus mode, I'm honest about what's done a
 I'm looking for software development internships, hackathon teams and interesting collaborations. Let's talk!
 
 ### Experience entry
-**Freelance Web Developer**
-Self-employed · <Month YYYY> – Present · Ahmedabad
-- Building a deployable web app that streamlines a company team's repetitive verification and cross-checking work.
+**Software Developer Intern**
+<Company name, or leave out> · Internship · <Month YYYY> – Present · Ahmedabad
+- Built a deployable web app that streamlines a team's repetitive verification and cross-checking work, starting as my diploma internship project.
+- Kept developing it after the internship ended; now working on the next module.
 - Delivered and demoed the first module: an inventory management system backed by SQLite.
 - Used AI-assisted development (Claude) to move from requirements to a working app quickly; owned testing and rollout.
 Skills: Python · SQLite · Web development · AI-assisted development
@@ -76,6 +77,6 @@ Python · Django · SQL · MySQL · SQLite · HTML/CSS · JavaScript · Git · A
 ---
 
 ### Still to fill in
-- Years: diploma and B.Tech start/end (`<YYYY>`), freelance start month
+- Years: diploma and B.Tech start/end (`<YYYY>`), internship start month
 - GitHub username and LinkedIn URL (also in `src/content.js`)
 - Portfolio URL once deployed

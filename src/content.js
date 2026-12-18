@@ -16,7 +16,7 @@ export const profile = {
   tagline: "I build practical web apps by day and sketch characters by night.",
   bio: [
     "Hey, I'm Shamit, a B.Tech CSE student at GLS University (Ahmedabad) who came in through lateral entry after a Diploma in Computer Engineering. I build full-stack web apps with Python, Django and SQL, and I use AI tools like Claude and Gemini as power tools: they help me ship fast, while I own the design, the testing and the deployment.",
-    "Right now I am building a workflow app for a real company team that cuts out repetitive verification work. Its first module, an inventory manager, has already been demoed to them. My diploma teachers called me the best in my class for actually understanding code instead of memorising it.",
+    "Right now I'm extending the workflow app I built as my internship project during my diploma. It cuts out a team's repetitive verification work, its first module (an inventory manager) has already been demoed, and I've kept building it since the internship ended. My diploma teachers called me the best in my class for actually understanding code instead of memorising it.",
     "Off the keyboard I sketch in pencil and ink, paint (that Bat-signal above the desk is mine), fix broken things around the house and collect crazy ideas. I do my best work in deep-focus mode, and I'm always honest and happy to help a teammate.",
   ],
   resumeUrl: "./resume.html",
@@ -65,12 +65,13 @@ export const education = [
 
 export const experience = [
   {
-    role: "Freelance Web Developer",
-    org: "Internal tool for a company team (details under NDA)",
+    role: "Software Developer Intern",
+    org: "Internship during my diploma · continued after it ended",
     years: "2025 – present",
     points: [
-      "Building a deployable web app that streamlines a team's repetitive cross-checking and verification work.",
+      "Built a deployable web app that streamlines a team's repetitive cross-checking and verification work.",
       "Delivered and demoed the first module, an inventory management app on SQLite.",
+      "Kept developing it after the internship ended; now working on the next module.",
       "Used AI-assisted development (Claude) to go from requirements to a working app quickly, then handled testing and rollout.",
     ],
   },
@@ -90,7 +91,7 @@ export const skills = [
 // Used by the resume page (resume.html).
 export const resume = {
   summary:
-    "Second-year B.Tech CSE student (lateral entry after a Diploma in Computer Engineering) who builds practical full-stack web apps with Python, Django and SQL. I use AI-assisted development (Claude, Gemini) to ship quickly while owning the design, testing and deployment. Currently building a workflow tool for a company team. Looking for software development internships.",
+    "Second-year B.Tech CSE student (lateral entry after a Diploma in Computer Engineering) who builds practical full-stack web apps with Python, Django and SQL. I use AI-assisted development (Claude, Gemini) to ship quickly while owning the design, testing and deployment. Currently extending the workflow tool I built during my diploma internship. Looking for software development internships.",
   skillGroups: [
     { name: "Languages", items: ["Python", "SQL", "JavaScript", "HTML / CSS"] },
     {
@@ -121,15 +122,15 @@ export const projects = [
   {
     title: "Workflow & Inventory App",
     stack: ["Python", "SQLite"],
-    hook: "Replaces a company team's repetitive cross-checking with one web app.",
+    hook: "My diploma internship project: one web app that replaces a team's repetitive cross-checking.",
     // "How I built it": 1–2 bullets (architecture choice, hardest bug or security decision).
-    built: ["First module (inventory management on SQLite) delivered and demoed to the team.", "Private under NDA, so there is no public link or code."],
-    kind: "client",
+    built: ["First module (inventory management on SQLite) delivered and demoed to the team.", "Started during the internship; I kept building it after the internship ended."],
+    kind: "internship",
     featured: true,
     year: "2026",
     tags: ["Python", "SQLite", "AI-assisted"],
     description:
-      "A real-world web app for a company team that replaces repetitive verification steps. The first module, inventory management, is done and has been demoed. It's private (NDA), so no link.",
+      "My internship project from my diploma: a web app that replaces a team's repetitive verification steps. The first module, inventory management, is done and has been demoed, and I've kept building it since the internship ended.",
     links: [],
     color: "#6bbf59",
     onResume: false,
@@ -295,7 +296,7 @@ export const now = {
   heading: "Now — Oct 2026",
   items: [
     "Getting Snap-n-Build ready for the investor pitch",
-    "Shipping the next module of the workflow app",
+    "Shipping the next module of my internship workflow app",
     "Two capstone projects in progress",
     "Exploring colour + digital character design",
     "Open to internships, art commissions & hackathon teams",
