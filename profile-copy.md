@@ -45,7 +45,7 @@ Lateral entry. Activities: Snap-n-Build (investor pitch), two capstone projects.
 Recognised by faculty as best in class. Final-year project: Talk2Anyone, an AI ASL translator.
 
 ### Featured / Projects section
-- **Talk2Anyone**: AI-powered American Sign Language translator that turns signs into text, built to make conversations between deaf and hearing people easier. (Diploma final-year project) <github link>
+- **Talk2Anyone**: AI-powered American Sign Language translator that turns signs into text, built to make conversations between deaf and hearing people easier. (Diploma final-year project) Live: https://talk2anyone.patelshamit1911.workers.dev/ · Code: https://github.com/shamit-arch/talk2anyone
 - **DevCompass**: describe what you want to build and it suggests the right languages and frameworks, powered by Google Gemini. <github link>
 - **Pixel Desk**: my portfolio: my real desk rebuilt as an interactive pixel-art 3D scene with a working retro OS. <portfolio link>
 - **AI Ad Blocker**: a browser extension that uses AI to catch ads that normal filter lists miss. <github link>

@@ -203,6 +203,7 @@ export const projects = [
       "An AI-powered American Sign Language translator that turns signs into text so deaf and hearing people can talk more easily. My diploma final-year project.",
     links: [
       { label: "GitHub", href: "https://github.com/shamit-arch/talk2anyone" },
+      { label: "Live", href: "https://talk2anyone.patelshamit1911.workers.dev/" },
     ],
     color: "#3a6ea5",
   },
