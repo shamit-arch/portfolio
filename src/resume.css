@@ -55,7 +55,8 @@ a { color: inherit; }
   left: 0;
   right: 0;
   height: 6px;
-  background: repeating-linear-gradient(90deg, var(--accent) 0 12px, var(--gold) 12px 24px, var(--ink) 24px 36px);
+  /* drawn as solid blocks (not a CSS gradient) so every PDF viewer shows the same red / gold / ink pattern */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='828' height='6' shape-rendering='crispEdges'%3E%3Crect x='0' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='12' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='24' width='12' height='6' fill='%2316171d'/%3E%3Crect x='36' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='48' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='60' width='12' height='6' fill='%2316171d'/%3E%3Crect x='72' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='84' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='96' width='12' height='6' fill='%2316171d'/%3E%3Crect x='108' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='120' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='132' width='12' height='6' fill='%2316171d'/%3E%3Crect x='144' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='156' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='168' width='12' height='6' fill='%2316171d'/%3E%3Crect x='180' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='192' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='204' width='12' height='6' fill='%2316171d'/%3E%3Crect x='216' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='228' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='240' width='12' height='6' fill='%2316171d'/%3E%3Crect x='252' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='264' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='276' width='12' height='6' fill='%2316171d'/%3E%3Crect x='288' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='300' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='312' width='12' height='6' fill='%2316171d'/%3E%3Crect x='324' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='336' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='348' width='12' height='6' fill='%2316171d'/%3E%3Crect x='360' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='372' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='384' width='12' height='6' fill='%2316171d'/%3E%3Crect x='396' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='408' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='420' width='12' height='6' fill='%2316171d'/%3E%3Crect x='432' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='444' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='456' width='12' height='6' fill='%2316171d'/%3E%3Crect x='468' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='480' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='492' width='12' height='6' fill='%2316171d'/%3E%3Crect x='504' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='516' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='528' width='12' height='6' fill='%2316171d'/%3E%3Crect x='540' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='552' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='564' width='12' height='6' fill='%2316171d'/%3E%3Crect x='576' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='588' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='600' width='12' height='6' fill='%2316171d'/%3E%3Crect x='612' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='624' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='636' width='12' height='6' fill='%2316171d'/%3E%3Crect x='648' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='660' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='672' width='12' height='6' fill='%2316171d'/%3E%3Crect x='684' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='696' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='708' width='12' height='6' fill='%2316171d'/%3E%3Crect x='720' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='732' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='744' width='12' height='6' fill='%2316171d'/%3E%3Crect x='756' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='768' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='780' width='12' height='6' fill='%2316171d'/%3E%3Crect x='792' width='12' height='6' fill='%23c8262c'/%3E%3Crect x='804' width='12' height='6' fill='%23f2b233'/%3E%3Crect x='816' width='12' height='6' fill='%2316171d'/%3E%3C/svg%3E") no-repeat left top / 828px 6px; /* one image, no repeat: no PDF pattern */
 }
 
 header {
@@ -94,14 +95,17 @@ p { margin: 2px 0 0; }
 .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .when { color: var(--muted); font-size: 9pt; white-space: nowrap; }
 .sub { color: var(--muted); font-size: 9.5pt; }
-.tags { font-weight: 400; color: var(--muted); font-size: 8.5pt; margin-left: 4px; }
+.tags { font-weight: 400; color: var(--muted); font-size: 9pt; margin-left: 6px; }
+.plinks a { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 2px; }
+.plinks .dot { color: var(--muted); }
 ul { margin: 3px 0 0; padding-left: 16px; }
 li { margin-bottom: 1px; }
 
-.grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; }
-dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; }
+.grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; }
+dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 1px 12px; }
 dt { font-weight: 600; }
 dd { margin: 0; }
+.nw { white-space: nowrap; } /* keep "VS Code" etc. on one line */
 
 @media (max-width: 760px) {
   .page { padding: 20px 16px; min-height: 0; }
