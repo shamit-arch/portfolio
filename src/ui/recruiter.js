@@ -25,7 +25,7 @@ export function renderContactRow(c, cls = 'contact-row') {
     (l) => `<a class="${cls}-link" href="${esc(l.item.href)}" ${l.key === 'email' ? '' : 'target="_blank" rel="noopener"'} aria-label="${l.label}">${ICONS[l.key]}<span>${l.label}</span></a>`,
   );
   if (c.profile.resumeUrl) {
-    links.push(`<a class="${cls}-link" href="${esc(c.profile.resumeUrl)}" target="_blank" rel="noopener">${ICONS.resume}<span>Resume</span></a>`);
+    links.push(`<a class="${cls}-link" href="${esc(c.profile.resumePdf || c.profile.resumeUrl)}" target="_blank" rel="noopener">${ICONS.resume}<span>Resume</span></a>`);
   }
   return `<div class="${cls}">${links.join('')}</div>`;
 }
@@ -124,7 +124,7 @@ export function createDossier(el, c) {
       <h2>${esc(p.name)}</h2>
       <p class="dz-role"><span>${esc(p.role || p.title)}</span>${p.status ? ` <mark>${esc(p.status)}</mark>` : ''}</p>
       <div class="dz-actions">
-        <a class="dz-resume" href="${esc(p.resumeUrl)}" target="_blank" rel="noopener">${ICONS.resume} Resume (PDF) ↗</a>
+        <a class="dz-resume" href="${esc(p.resumePdf || p.resumeUrl)}" target="_blank" rel="noopener">${ICONS.resume} Resume (PDF) ↗</a>
         ${renderContactRow({ ...c, profile: { ...p, resumeUrl: '' } }, 'dz-contact')}
       </div>
 
@@ -182,7 +182,7 @@ export function createPlain(el, c) {
     <div class="plain-inner">
       <div class="plain-top">
         <button class="plain-close">◀ back</button>
-        <a class="plain-resume" href="${esc(p.resumeUrl)}" target="_blank" rel="noopener">Resume (PDF) ↗</a>
+        <a class="plain-resume" href="${esc(p.resumePdf || p.resumeUrl)}" target="_blank" rel="noopener">Resume (PDF) ↗</a>
       </div>
       <header class="plain-head">
         <div class="plain-kicker">sketchbook · quick view</div>

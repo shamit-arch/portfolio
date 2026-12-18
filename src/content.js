@@ -20,6 +20,8 @@ export const profile = {
     "Off the keyboard I sketch in pencil and ink, paint (that Bat-signal above the desk is mine), fix broken things around the house and collect crazy ideas. I do my best work in deep-focus mode, and I'm always honest and happy to help a teammate.",
   ],
   resumeUrl: "./resume.html",
+  // Real PDF with selectable text (regenerate with: npm run resume:pdf)
+  resumePdf: "./Shamit-Patel-Resume.pdf",
 };
 
 export const contact = [
@@ -67,7 +69,7 @@ export const experience = [
   {
     role: "Software Developer Intern",
     org: "Internship during my diploma · continued after it ended",
-    years: "2025 – present",
+    years: "2025 – Present",
     points: [
       "Built a deployable web app that streamlines a team's repetitive cross-checking and verification work.",
       "Delivered and demoed the first module, an inventory management app on SQLite.",
@@ -146,7 +148,7 @@ export const projects = [
     year: "Live",
     tags: ["React", "Frontend", "Client website"],
     description:
-      "Responsive landing page for an Australian solar STC (Small-scale Technology Certificate) trading business. Its contact form opens a pre-filled email or WhatsApp message, so no backend is needed. Subtle animations.",
+      "Responsive landing page for an Australian solar STC (Small-scale Technology Certificate) trading business. Its contact form opens a pre-filled email or WhatsApp message, so no backend is needed.",
     links: [{ label: "Live", href: "https://greenecotraders.com.au" }],
     color: "#2e9e5b",
   },

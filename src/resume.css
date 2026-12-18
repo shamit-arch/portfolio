@@ -27,6 +27,15 @@ a { color: inherit; }
   gap: 12px;
 }
 .toolbar a { font-weight: 600; text-decoration: none; }
+.toolbar-actions { display: flex; gap: 10px; }
+.toolbar .pdf-btn {
+  font: 600 13px Inter, sans-serif;
+  padding: 10px 14px;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.toolbar .pdf-btn + button { background: #fff; color: var(--ink); }
 .toolbar button {
   font: 600 13px Inter, sans-serif;
   padding: 10px 14px;
